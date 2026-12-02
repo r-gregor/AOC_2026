@@ -8,13 +8,17 @@
 from collections import Counter
 import math
 
+# === GLOBALS ===
+num = 3
+
+# === MAIN ===
 input_list = []
 with open('input_day_01.txt') as f:
 	for line in f:
 		input_list.append(int(line))
 
 counts = Counter(input_list)
-top3_dict = dict(counts.most_common(3))
+top3_dict = dict(counts.most_common(num))
 
 top3_list = []
 for top in top3_dict:

@@ -8,13 +8,17 @@
 from collections import Counter
 import math
 
+# === GLOBALS ===
+num = 3
+
+# === MAIN ===
 input_list = []
 with open('input_day_01.txt') as f:
 	for line in f:
 		input_list.append(int(line))
 
 counts = Counter(input_list)
-lowest3_dict = dict(counts.most_common()[:-3-1:-1])
+lowest3_dict = dict(counts.most_common()[:-num - 1: -1])
 
 lowest3_list = []
 for lowest in lowest3_dict:
