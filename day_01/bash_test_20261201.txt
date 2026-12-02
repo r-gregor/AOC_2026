@@ -1,0 +1,20 @@
+$> [rgregor@jbez0rg] ~/.../dev/AOC_2026/day_01
+$> cat input_day_01.txt | sort -nr | uniq -c | sort -k1 -r | head
+      7 383
+      6 924
+      6 740
+      5 992
+      5 988
+      5 982
+      5 981
+      5 975
+      5 957
+      5 956
+
+---
+$> [rgregor@jbez0rg] ~/.../dev/AOC_2026/day_01
+$> cat input_day_01.txt | sort -nr | uniq -c | sort -k1 -r | wc -l
+500
+
+---
+
