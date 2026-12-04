@@ -1,3 +1,7 @@
+/*
+ * filename: circular-path.c
+ * 20261204 v1
+ */
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
@@ -8,7 +12,7 @@ char moves[] = "oyvgrbbvvvrgroov";
 int size = sizeof(signs);
 char *start = &signs[0];
 
-/* FUNCTIN DECLARATIONS === */
+/* === FUNCTIN DECLARATIONS === */
 int get_idx(char c);
 int get_chr_dist_len(char curr, char dest);
 uint64_t get_full_path_len(char *moves);
@@ -17,20 +21,21 @@ void traverse_moves(char *moves);
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-	int min = 0;
+	/* display an array of signs */
 	int max = size - 1;
-
 	for (int i=0; i < max ; i++) {
 		printf("%c,", signs[i]);
 	}
 	printf("%c\n", signs[max]);
 
+
+	/* TEST
 	char search = 'g';
 	printf("index of '%c' = %d\n", search, get_idx(search));
-
 	printf("Path length between '%c' and '%c' is: %d\n", 'o', 'v', get_chr_dist_len('o', 'v'));
 	printf("Path length between '%c' and '%c' is: %d\n", 'b', 'y', get_chr_dist_len('b', 'y'));
 	printf("---\n");
+	*/
 
 	printf("Full path: %s\n", moves);
 	printf("---\n");
@@ -42,28 +47,26 @@ int main(int argc, char **argv) {
 
 	printf("\n");
 	return 0;
-}
+} // end MAIN
 
+
+/* get index of a char in signs */
 int get_idx(char c) {
 	char *idx = strchr(&signs[0], c);
 	return idx - start;
 }
 
-/*
-int get_chr_dist_len(char curr, char dest) {
-	return get_idx(dest) - get_idx(curr);
-}
-*/
-
+/* get distance between two signs */
 int get_chr_dist_len(char curr, char dest) {
 	int c_idx = get_idx(curr);
 	int d_idx = get_idx(dest);
 
 	if (c_idx == d_idx) return size - 1;
-	if (c_idx > d_idx) return (size - 1) - c_idx + 1 + d_idx;
+	if (c_idx > d_idx) return (size - 1) - c_idx + 1 + d_idx; /* +1 --> path from last to first */
 	return d_idx - c_idx;
 }
 
+/* calculate full path: sum of all distances */
 uint64_t get_full_path_len(char *moves) {
 	uint64_t full_path_len = 0;
 
@@ -75,6 +78,7 @@ uint64_t get_full_path_len(char *moves) {
 	return full_path_len;
 }
 
+/* TEST: printout individual distances */
 void traverse_moves(char *moves) {
 	uint64_t pos = 1;
 	while (moves[pos] != '\0') {
@@ -84,14 +88,13 @@ void traverse_moves(char *moves) {
 	}
 }
 
-
+/* TODO
+ * Read file into array (buffer) of size of a file ... */
 /*
-// Read file into array:
-// buffer of size of a file ...
-int i = 0, c; //c is the intermediate variable, i is the increment variable
-while ((c = fgetc(file)) != EOF) {//Read contents until it reach the end of the file
-      buffer[i] = c;
-      i++;
+int i = 0, c;                         //c is the intermediate variable, i is the increment variable
+while ((c = fgetc(file)) != EOF) {    //Read contents until it reach the end of the file
+	buffer[i] = c;
+	i++;
 }
 */
 
