@@ -6,7 +6,7 @@
 # ---
 
 # === GLOBALS ===
-global_pth='/home/gregor.redelonghi/majstaf/dev/AOC_2026'
+global_pth="${HOME}/majstaf/dev/AOC_2026"
 unset day_dir
 unset full_path
 unset day_part_01
