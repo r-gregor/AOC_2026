@@ -1,6 +1,6 @@
 /*
- * filename: circular-path.c
- * 20261204 v1
+ * filename: d2-p1-full-path-of-all-moves-v2.c
+ * 20261204 v2
  */
 #include <stdio.h>
 #include <string.h>
@@ -9,7 +9,7 @@
 /* === GLOBALS === */
 char signs[] = {'r', 'o', 'y', 'g', 'b', 'v'};
 char moves[] = "oyvgrbbvvvrgroov";
-int size = sizeof(signs);
+int length_of_signs = sizeof(signs);
 char *start = &signs[0];
 
 /* === FUNCTIN DECLARATIONS === */
@@ -22,20 +22,11 @@ void traverse_moves(char *moves);
 int main(int argc, char **argv) {
 
 	/* display an array of signs */
-	int max = size - 1;
+	int max = length_of_signs - 1;
 	for (int i=0; i < max ; i++) {
 		printf("%c,", signs[i]);
 	}
 	printf("%c\n", signs[max]);
-
-
-	/* TEST
-	char search = 'g';
-	printf("index of '%c' = %d\n", search, get_idx(search));
-	printf("Path length between '%c' and '%c' is: %d\n", 'o', 'v', get_chr_dist_len('o', 'v'));
-	printf("Path length between '%c' and '%c' is: %d\n", 'b', 'y', get_chr_dist_len('b', 'y'));
-	printf("---\n");
-	*/
 
 	printf("Full path: %s\n", moves);
 	printf("---\n");
@@ -49,11 +40,16 @@ int main(int argc, char **argv) {
 	return 0;
 } // end MAIN
 
-
 /* get index of a char in signs */
 int get_idx(char c) {
-	char *idx = strchr(&signs[0], c);
-	return idx - start;
+	for (int j = 0; j < length_of_signs; j++) {
+		if (c == signs[j]) {
+			return j;
+		} else {
+			continue;
+		}
+	}
+	return 0;
 }
 
 /* get distance between two signs */
@@ -61,8 +57,8 @@ int get_chr_dist_len(char curr, char dest) {
 	int c_idx = get_idx(curr);
 	int d_idx = get_idx(dest);
 
-	if (c_idx == d_idx) return size - 1;
-	if (c_idx > d_idx) return (size - 1) - c_idx + 1 + d_idx; /* +1 --> path from last to first */
+	if (c_idx == d_idx) return length_of_signs;
+	if (c_idx > d_idx) return (length_of_signs - 1) - c_idx + 1 + d_idx; /* +1 --> path from last to first */
 	return d_idx - c_idx;
 }
 
@@ -70,6 +66,7 @@ int get_chr_dist_len(char curr, char dest) {
 uint64_t get_full_path_len(char *moves) {
 	uint64_t full_path_len = 0;
 
+	full_path_len += get_chr_dist_len('r', moves[0]);
 	uint64_t pos = 1;
 	while (moves[pos] != '\0') {
 		full_path_len += get_chr_dist_len(moves[pos - 1], moves[pos]);
@@ -80,6 +77,8 @@ uint64_t get_full_path_len(char *moves) {
 
 /* TEST: printout individual distances */
 void traverse_moves(char *moves) {
+	int char_dist0 = get_chr_dist_len('r', moves[0]);
+	printf( "%c -> %c: %d\n", 'r', moves[0], char_dist0);
 	uint64_t pos = 1;
 	while (moves[pos] != '\0') {
 		int char_dist = get_chr_dist_len(moves[pos - 1], moves[pos]);
