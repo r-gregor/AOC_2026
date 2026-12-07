@@ -5,6 +5,12 @@
 # last: 20261207
 # ---
 
+if [ ! -d ./build ]; then
+	printf "[!] no 'build' durectory.\n"
+	mkdir -pv ./build
+fi
+
+
 if [ $# -ne 1 ]; then
 	printf "[e] must suply [*.c] file to compile and run\n\n"
 	exit 1

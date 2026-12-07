@@ -57,10 +57,13 @@ int main(int argc, char **argv) {
 /* === FUNCTIONS DEFINITIONS === */
 
 void display_grid(char grid_array[][COLS]) {
-	printf("    0 1 2 3 4 5 6 7\n");
-	printf("  +----------------\n");
+	printf("+ ");
+	for (int i = 0; i < COLS - 1; i++) {
+		printf("%d ", i);
+	}
+	printf("%d\n", COLS - 1);
 	for (int row = 0; row < ROWS; row++) {
-		printf("%d | ", row);
+		printf("%d ", row);
 		for (int col = 0; col < COLS - 1; col++) {
 			printf("%c ", grid_array[row][col]);
 		}
