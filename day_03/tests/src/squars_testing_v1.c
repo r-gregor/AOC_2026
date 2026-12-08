@@ -36,7 +36,6 @@ int main(int argc, char **argv) {
 
 
 /* === FUNCTIONS DEFINITIONS === */
-
 void display_grid(char grid_array[][COLS]) {
 	printf("+ ");
 	for (int i = 0; i < COLS - 1; i++) {
