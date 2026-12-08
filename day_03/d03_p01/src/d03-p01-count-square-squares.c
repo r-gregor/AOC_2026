@@ -1,5 +1,5 @@
 /*
- * fname: d03-p02-count-squars.c
+ * fname: d03-p01-count-square-squares.c
  */
 #include <stdio.h>
 #include <string.h>

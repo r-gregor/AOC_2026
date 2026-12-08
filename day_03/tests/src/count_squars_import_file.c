@@ -129,7 +129,6 @@ void display_squares(char grid[][COLS]) {
 						row+dist, col+dist
 					);
 					printf("---\n");
-
 				}
 			}
 		}
