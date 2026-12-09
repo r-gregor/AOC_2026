@@ -77,7 +77,6 @@ void display_grid(char grid_array[][COLS]) {
 		}
 		printf("%c\n", grid_array[row][COLS - 1]);
 	}
-
 	printf("\n");
 }
 

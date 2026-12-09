@@ -14,19 +14,18 @@ const char *fname = "input_day_03.txt";
 uint64_t input_file_size = 0;
 
 /* === FUNCTIONS === */
-void display_grid(char grid_array[][COLS]);
-void display_all_squares(char grid[][COLS]);
+void display_grid(char grid_array[][COLS]);              /* unused */
+void display_all_squares(char grid[][COLS]);             /* unused */
+void display_squares(char grid[][COLS]);                 /* unused */
 uint64_t get_squares_num(char grid[][COLS]);
 uint64_t get_rotated_squares_num(char grid[][COLS]);
-void display_squares(char grid[][COLS]);
-void display_char_on_point(uint64_t row, uint64_t col, char grid[][COLS]);
+void count_all_sqrs(char grid[][COLS]);
 
 
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-	FILE *fp = NULL; /* file pointer */
-
+	FILE *fp = NULL;
 	fp = fopen(fname, "r");
 	if(!fp) {
 		perror("ERROR");
@@ -55,12 +54,7 @@ int main(int argc, char **argv) {
 	// display_grid(squares);
 	// display_all_squares(squares);
 	// display_squares(squares);
-	uint64_t square_squares_num  = get_squares_num(squares);
-	uint64_t rotated_squares_num = get_rotated_squares_num(squares);
-    printf("Number of squares squares: %ld\n", square_squares_num);
-    printf("Number of rotated squares: %ld\n", rotated_squares_num);
-	printf("-------------------------------------------------\n");
-    printf("Number of all squares:     %ld\n\n", square_squares_num + rotated_squares_num);
+	count_all_sqrs(squares);
 
 	printf("\n");
 	return 0;
@@ -68,6 +62,8 @@ int main(int argc, char **argv) {
 
 
 /* === FUNCTIONS DEFINITIONS === */
+
+/* display grid */
 void display_grid(char grid_array[][COLS]) {
 	printf("+ ");
 	for (int i = 0; i < COLS - 1; i++) {
@@ -81,10 +77,10 @@ void display_grid(char grid_array[][COLS]) {
 		}
 		printf("%c\n", grid_array[row][COLS - 1]);
 	}
-
 	printf("\n");
 }
 
+/* display all possible squares */
 void display_all_squares(char grid[][COLS]) {
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
@@ -111,6 +107,7 @@ void display_all_squares(char grid[][COLS]) {
 	}
 }
 
+/* display straight squares */
 void display_squares(char grid[][COLS]) {
 	uint64_t curr_square_num = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
@@ -137,13 +134,13 @@ void display_squares(char grid[][COLS]) {
 						row+dist, col+dist
 					);
 					printf("---\n");
-
 				}
 			}
 		}
 	}
 }
 
+/* get number of straight squares */
 uint64_t get_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_squares = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
@@ -163,6 +160,7 @@ uint64_t get_squares_num(char grid[][COLS]) {
 	return sum_of_squares;
 }
 
+/* get number of rotated squares */
 uint64_t get_rotated_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_rotated_sqares = 0;
 	for (int row = 0; row < ROWS; row++) {
@@ -184,7 +182,13 @@ uint64_t get_rotated_squares_num(char grid[][COLS]) {
 	return sum_of_rotated_sqares;
 }
 
-void display_char_on_point(uint64_t row, uint64_t col, char grid[][COLS]) {
-	printf("(%ld,%ld): '%c'\n", row, col, grid[row][col]);
+/* final sum of straight and rotated squares count */
+void count_all_sqrs(char grid[][COLS]) {
+	uint64_t square_squares_num  = get_squares_num(grid);
+	uint64_t rotated_squares_num = get_rotated_squares_num(grid);
+	printf("Number of squares squares: %ld\n", square_squares_num);
+	printf("Number of rotated squares: %ld\n", rotated_squares_num);
+	printf("-------------------------------------------------\n");
+	printf("Number of all squares:	   %ld\n\n", square_squares_num + rotated_squares_num);
 }
 

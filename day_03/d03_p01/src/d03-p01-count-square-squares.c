@@ -18,7 +18,6 @@ void display_grid(char grid_array[][COLS]);
 void display_all_squares(char grid[][COLS]);
 uint64_t get_squares_num(char grid[][COLS]);
 void display_squares(char grid[][COLS]);
-void display_char_on_point(uint64_t row, uint64_t col, char grid[][COLS]);
 
 
 /* === MAIN === */
@@ -55,7 +54,6 @@ int main(int argc, char **argv) {
 	// display_all_squares(squares);
 	display_squares(squares);
     printf("Number of squares: %ld\n", get_squares_num(squares));
-	display_char_on_point(140, 129, squares);
 
 	printf("\n");
 	return 0;
@@ -156,9 +154,5 @@ uint64_t get_squares_num(char grid[][COLS]) {
 		}
 	}
 	return sum_of_squares;
-}
-
-void display_char_on_point(uint64_t row, uint64_t col, char grid[][COLS]) {
-	printf("(%ld,%ld): '%c'\n", row, col, grid[row][col]);
 }
 

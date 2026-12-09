@@ -31,5 +31,5 @@ cfname="${cfname##*/}"
 # printf "[?] command: '%s' ... " "gcc -Wall -o \"./build/${cfname}\" \"${cfile}\" && \"./build/${cfname}\""
 # read -r -p "ok?"
 
-gcc -Wall -o "./build/${cfname}" "${cfile}" && "./build/${cfname}"
+gcc -Wall -Wno-unused-variable -o ./build/"${cfname}" "${cfile}" && ./build/"${cfname}"
 
