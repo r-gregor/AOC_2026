@@ -1,5 +1,5 @@
 /*
- * fname: squars_testing_v1.c
+ * fname: sqrs-testing-v1.c
  */
 #include <stdio.h>
 #include <string.h>

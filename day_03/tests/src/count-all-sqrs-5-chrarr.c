@@ -1,5 +1,5 @@
 /*
- * fname: count-all-squares-test.c
+ * fname: count-all-sqrs-test-chrarr.c
  */
 #include <stdio.h>
 #include <string.h>
@@ -7,72 +7,40 @@
 #include <stdint.h>
 
 /* === GLOBALS === */
-#define ROWS 7
-#define COLS 7
+#define ROWS 5
+#define COLS 5
 
 
 /* === FUNCTIONS === */
 void display_grid(char grid_array[][COLS]);
-void display_all_squares(char grid[][COLS]);
+void display_all_squares(char grid[][COLS]);             /* unused */
+void display_squares(char grid[][COLS]);                 /* unused */
 uint64_t get_squares_num(char grid[][COLS]);
 uint64_t get_rotated_squares_num(char grid[][COLS]);
-void display_squares(char grid[][COLS]);
+void count_all_sqrs(char grid[][COLS]);
 
 
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-/*
-char squares[][COLS] = {
-	{'.', '.', '#', '.', '.', '.', '.', },
-	{'.', '.', '.', '.', '#', '.', '.', },
-	{'.', '#', '.', '.', '.', '.', '#', },
-	{'.', '.', '.', '#', '.', '.', '.', },
-	{'#', '.', '.', '.', '.', '#', '.', },
-	{'.', '.', '#', '.', '.', '.', '.', },
-	{'.', '.', '.', '.', '#', '.', '.', }
-};
-*/
+	char squares_5_5_1[][COLS] = {
+		{'#', '.', '#', '#', '#'},
+		{'.', '#', '#', '.', '#'},
+		{'#', '#', '.', '#', '#'},
+		{'.', '#', '.', '#', '.'},
+		{'.', '#', '#', '.', '#'}
+	};
 
-/*
-char squares[][COLS] = {
-	{'#', '.', '#', '#', '#', },
-	{'.', '#', '#', '.', '#', },
-	{'#', '#', '.', '#', '#', },
-	{'.', '#', '.', '#', '.', },
-	{'.', '#', '#', '.', '#', },
-};
-*/
-
-char squares[][COLS] = {
-	{'#', '.', '.', '#', '.', '.', '#', },
-	{'.', '.', '.', '.', '.', '.', '.', },
-	{'.', '.', '.', '.', '.', '.', '.', },
-	{'#', '.', '.', '#', '.', '.', '#', },
-	{'.', '.', '.', '.', '.', '.', '.', },
-	{'.', '.', '.', '.', '.', '.', '.', },
-	{'#', '.', '.', '#', '.', '.', '#', }
+char squares_5_5_2[][COLS] = {
+	{'#', '#', '#', '#', '#'},
+	{'#', '#', '#', '#', '#'},
+	{'#', '#', '#', '#', '#'},
+	{'#', '#', '#', '#', '#'},
+	{'#', '#', '#', '#', '#'}
 };
 
-/*
-char squares[][COLS] = {
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', },
-	{'#', '#', '#', '#', '#', '#', '#', }
-};
-*/
-
-	display_grid(squares);
-	uint64_t square_squares_num  = get_squares_num(squares);
-	uint64_t rotated_squares_num = get_rotated_squares_num(squares);
-    printf("Number of squares squares: %ld\n", square_squares_num);
-    printf("Number of rotated squares: %ld\n", rotated_squares_num);
-	printf("-------------------------------------------------\n");
-    printf("Number of all squares:     %ld\n\n", square_squares_num + rotated_squares_num);
+	display_grid(squares_5_5_1);
+	count_all_sqrs(squares_5_5_1);
 
 	printf("\n");
 	return 0;
@@ -80,6 +48,8 @@ char squares[][COLS] = {
 
 
 /* === FUNCTIONS DEFINITIONS === */
+
+/* display grid */
 void display_grid(char grid_array[][COLS]) {
 	printf("+ ");
 	for (int i = 0; i < COLS - 1; i++) {
@@ -97,6 +67,7 @@ void display_grid(char grid_array[][COLS]) {
 	printf("\n");
 }
 
+/* display all possible squares */
 void display_all_squares(char grid[][COLS]) {
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
@@ -123,6 +94,7 @@ void display_all_squares(char grid[][COLS]) {
 	}
 }
 
+/* display straight squares */
 void display_squares(char grid[][COLS]) {
 	uint64_t curr_square_num = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
@@ -149,13 +121,13 @@ void display_squares(char grid[][COLS]) {
 						row+dist, col+dist
 					);
 					printf("---\n");
-
 				}
 			}
 		}
 	}
 }
 
+/* get number of straight squares */
 uint64_t get_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_squares = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
@@ -175,10 +147,11 @@ uint64_t get_squares_num(char grid[][COLS]) {
 	return sum_of_squares;
 }
 
+/* get number of rotated squares */
 uint64_t get_rotated_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_rotated_squares = 0;
 	for (int row = 0; row < ROWS; row++) {
-		for (int col = 0; col < COLS; col++) {
+		for (int col = 1; col < COLS; col++) {
 			if (grid[row][col] == '#') {
 				for (int dR = 1; dR < ROWS; dR++) {
 					for (int dC = col; dC > 0; dC--) {
@@ -194,5 +167,15 @@ uint64_t get_rotated_squares_num(char grid[][COLS]) {
 		}
 	}
 	return sum_of_rotated_squares;
+}
+
+/* final sum of straight and rotated squares count */
+void count_all_sqrs(char grid[][COLS]) {
+	uint64_t square_squares_num  = get_squares_num(grid);
+	uint64_t rotated_squares_num = get_rotated_squares_num(grid);
+	printf("Number of squares squares: %ld\n", square_squares_num);
+	printf("Number of rotated squares: %ld\n", rotated_squares_num);
+	printf("-------------------------------------------------\n");
+	printf("Number of all squares:	   %ld\n\n", square_squares_num + rotated_squares_num);
 }
 

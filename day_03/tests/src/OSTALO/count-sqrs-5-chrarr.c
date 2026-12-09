@@ -1,5 +1,5 @@
 /*
- * fname: count_5_sqrs.c
+ * fname: count-sqrs-5-chrarr.c
  */
 #include <stdio.h>
 #include <string.h>

@@ -1,5 +1,5 @@
 /*
- * fname: count_7_rotated_squares.c
+ * fname: count-rotated-sqrs-7-chrarr.c
  */
 #include <stdio.h>
 #include <string.h>
@@ -18,9 +18,7 @@ uint64_t get_rotated_squares_num(char grid[][COLS]);
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-
-/*
-char squares[][COLS] = {
+char squares_7_7_1[][COLS] = {
 	{'.', '.', '.', '.', '#', '.', '.' },
 	{'.', '.', '.', '.', '.', '.', '.' },
 	{'#', '.', '.', '.', '.', '.', '.' },
@@ -29,9 +27,8 @@ char squares[][COLS] = {
 	{'.', '.', '.', '.', '.', '.', '.' },
 	{'.', '.', '#', '.', '.', '.', '.' }
 };
-*/
 
-char squares[][COLS] = {
+char squares_7_7_2[][COLS] = {
 	{'.', '.', '#', '.', '.', '.', '.', },
 	{'.', '.', '.', '.', '#', '.', '.', },
 	{'.', '#', '.', '.', '.', '.', '#', },
@@ -41,10 +38,8 @@ char squares[][COLS] = {
 	{'.', '.', '.', '.', '#', '.', '.', }
 };
 
-
-
-	display_grid(squares);
-    printf("Number of squares: %ld\n", get_rotated_squares_num(squares));
+	display_grid(squares_7_7_2);
+    printf("Number of squares: %ld\n", get_rotated_squares_num(squares_7_7_2));
 
 	printf("\n");
 	return 0;
@@ -53,6 +48,7 @@ char squares[][COLS] = {
 
 /* === FUNCTIONS DEFINITIONS === */
 
+/* display grid */
 void display_grid(char grid_array[][COLS]) {
 	printf("+ ");
 	for (int i = 0; i < COLS - 1; i++) {
@@ -66,10 +62,10 @@ void display_grid(char grid_array[][COLS]) {
 		}
 		printf("%c\n", grid_array[row][COLS - 1]);
 	}
-
 	printf("\n");
 }
 
+/* get number of rotated squares */
 uint64_t get_rotated_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_rotated_sqares = 0;
 	for (int row = 0; row < ROWS; row++) {
