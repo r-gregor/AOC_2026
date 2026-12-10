@@ -173,15 +173,17 @@ uint64_t get_rotated_squares_num(char grid[][COLS]) {
 	uint64_t sum_of_rotated_sqares = 0;
 	for (int row = 0; row < ROWS; row++) {
 		for (int col = 0; col < COLS; col++) {
-			if (grid[row][col] == '#') {
-				for (int dR = 1; dR < ROWS; dR++) {
-					for (int dC = col; dC > 0; dC--) {
-						if (grid[row + dR][col - dC]           == '#' && 
-							grid[row + dR + dC][col - dC + dR] == '#' && 
-							grid[row + dC][col + dR]           == '#'
-						) {
-							sum_of_rotated_sqares += 1;
-						}
+			for (int dR = 1; dR < ROWS; dR++) {
+				if(row + dR > ROWS - 1) break;
+				for (int dC = col; dC > 0; dC--) {
+					if(col - dC + dR > COLS - 1) break;
+					if(col - dC < 0) break;
+					if (grid[row][col]                     == '#' && 
+						grid[row + dR][col - dC]           == '#' && 
+						grid[row + dR + dC][col - dC + dR] == '#' && 
+						grid[row + dC][col + dR]           == '#'
+					) {
+						sum_of_rotated_sqares += 1;
 					}
 				}
 			}

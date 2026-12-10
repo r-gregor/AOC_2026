@@ -20,17 +20,11 @@ void count_all_sqrs(char grid[][COLS + 1]);
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-	// display_grid(biggrid);
-	/*
-	uint64_t square_squares_num  = get_squares_num(biggrid);
-	uint64_t rotated_squares_num = get_rotated_squares_num(biggrid);
-    printf("Number of squares squares: %ld\n", square_squares_num);
-    printf("Number of rotated squares: %ld\n", rotated_squares_num);
-	printf("-------------------------------------------------\n");
-    printf("Number of all squares:     %ld\n\n", square_squares_num + rotated_squares_num);
-	*/
-
-	count_all_sqrs(biggrid);
+	display_grid(biggrid);
+	display_squares(biggrid);
+	printf("Number of squares squares: %ld\n", get_squares_num(biggrid));
+	printf("Number of rotated squares: %ld\n", get_rotated_squares_num(biggrid));
+	// count_all_sqrs(biggrid);
 
 	printf("\n");
 	return 0;
@@ -141,10 +135,10 @@ uint64_t get_squares_num(char grid[][COLS + 1]) {
 uint64_t get_rotated_squares_num(char grid[][COLS + 1]) {
 	uint64_t sum_of_rotated_sqares = 0;
 	for (int row = 0; row < ROWS; row++) {
-		for (int col = 0; col < COLS; col++) {
+		for (int col = 1; col < COLS; col++) {
 			if (grid[row][col] == '#') {
 				for (int dR = 1; dR < ROWS; dR++) {
-					for (int dC = col; dC > 0; dC--) {
+					for (int dC = col - 1; dC >= 0; dC--) {
 						if (grid[row + dR][col - dC]           == '#' && 
 							grid[row + dR + dC][col - dC + dR] == '#' && 
 							grid[row + dC][col + dR]           == '#'
@@ -166,6 +160,6 @@ void count_all_sqrs(char grid[][COLS + 1]) {
 	printf("Number of squares squares: %ld\n", square_squares_num);
 	printf("Number of rotated squares: %ld\n", rotated_squares_num);
 	printf("-------------------------------------------------\n");
-	printf("Number of all squares:	   %ld\n\n", square_squares_num + rotated_squares_num);
+	printf("Number of all squares:     %ld\n\n", square_squares_num + rotated_squares_num);
 }
 
