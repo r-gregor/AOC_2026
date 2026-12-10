@@ -1,5 +1,5 @@
 /*
- * fname: count-rotated-sqrs-7-strarr.c
+ * fname: L2_count-rotated-sqrs-7-strarr.c
  */
 #include <stdio.h>
 #include <string.h>

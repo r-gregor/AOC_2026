@@ -1,5 +1,5 @@
 /*
- * fname: count-all-sqrs-strarr-import-file.c
+ * fname: L2_count-all-sqrs-strarr-import-file.c
  */
 #include <stdio.h>
 #include <string.h>

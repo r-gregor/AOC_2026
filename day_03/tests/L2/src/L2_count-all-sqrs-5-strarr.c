@@ -1,5 +1,5 @@
 /*
- * fname: count-all-sqrs-test-strarr.c
+ * fname: L2_count-all-sqrs-5-strarr.c
  */
 #include <stdio.h>
 #include <string.h>
@@ -7,8 +7,8 @@
 #include <stdint.h>
 
 /* === GLOBALS === */
-#define ROWS 7
-#define COLS 7
+#define ROWS 5
+#define COLS 5
 
 
 /* === FUNCTIONS === */
@@ -23,38 +23,24 @@ void count_all_sqrs(char grid[][COLS + 1]);
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-	char squares_7_7_1[][COLS + 1] = {
-		"..#....",
-		"....#..",
-		".#....#",
-		"...#...",
-		"#....#.",
-		"..#....",
-		"....#.."
-	};
-	
-	char squares_7_7_2[][COLS + 1] = {
-		"#..#..#",
-		".......",
-		".......",
-		"#..#..#",
-		".......",
-		".......",
-		"#..#..#"
-	};
-	
-	char squares_7_7_F[][COLS + 1] = {
-		"#######",
-		"#######",
-		"#######",
-		"#######",
-		"#######",
-		"#######",
-		"#######"
+	char squares_5_5_1[][COLS + 1] = {
+		"#.###",
+		".##.#",
+		"##.##",
+		".#.#.",
+		".##.#"
 	};
 
-	display_grid(squares_7_7_F);
-	count_all_sqrs(squares_7_7_F);
+	char squares_5_5_F[][COLS + 1] = {
+		"#####",
+		"#####",
+		"#####",
+		"#####",
+		"#####"
+	};
+
+	display_grid(squares_5_5_1);
+	count_all_sqrs(squares_5_5_1);
 
 	printf("\n");
 	return 0;

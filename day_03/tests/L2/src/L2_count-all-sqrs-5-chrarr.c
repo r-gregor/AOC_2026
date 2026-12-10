@@ -1,5 +1,5 @@
 /*
- * fname: count-all-sqrs-test-chrarr.c
+ * fname: L2_count-all-sqrs-5-chrarr.c
  */
 #include <stdio.h>
 #include <string.h>

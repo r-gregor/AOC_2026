@@ -1,49 +1,56 @@
 /*
- * fname: count-sqrs-2-chrarr.c
+ * fname: L2_count-sqrs-import-file-chrarr.c
  */
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <stdint.h>
 
-#define ROWS 7
-#define COLS 7
+#define ROWS 141
+#define COLS 141
 
 /* === GLOBALS === */
-uint64_t sum_of_sqares = 0;
+const char *fname = "input_day_03.txt";
+uint64_t input_file_size = 0;
 
 /* === FUNCTIONS === */
 void display_grid(char grid_array[][COLS]);
 void display_all_squares(char grid[][COLS]);
-void get_squares_num(char grid[][COLS]);
+uint64_t get_squares_num(char grid[][COLS]);
+void display_found_squares(char grid[][COLS]);
 
 
 /* === MAIN === */
 int main(int argc, char **argv) {
 
-char squares[][COLS] = {
-	{'#', '.', '.', '.', '#', '.', '.'},
-	{'.', '.', '.', '.', '.', '.', '.'},
-	{'.', '.', '#', '.', '.', '.', '#'},
-	{'.', '.', '.', '.', '.', '.', '.'},
-	{'#', '.', '.', '.', '#', '.', '.'},
-	{'.', '.', '.', '.', '.', '.', '.'},
-	{'.', '.', '#', '.', '.', '.', '#'},
-};
+	FILE *fp = NULL;
 
-/*
-char squares[][COLS] = {
-	{'#', '.', '#', '.', '#'},
-	{'.', '.', '.', '.', '.'},
-	{'#', '#', '#', '#', '#'},
-	{'.', '.', '.', '.', '.'},
-	{'#', '.', '#', '.', '#'}
-};
-*/
+	fp = fopen(fname, "r");
+	if(!fp) {
+		perror("ERROR");
+		return EXIT_FAILURE;
+	}
 
-	display_grid(squares);
+	fseek(fp, 0L, SEEK_END);
+	input_file_size = ftell(fp);
+	fseek(fp, 0L, SEEK_SET);
+
+	char squares[ROWS][COLS];
+	for (int i = 0; i < ROWS; i++) {
+		for (int j = 0; j < COLS; j++) {
+			// from: https://stackoverflow.com/questions/42253733/reading-in-a-text-file-into-a-2d-array-in-c
+			// Fortunately, scanf can be instructed to skip whitespace characters when awaiting a character
+			// input. Simply add a space in the beginning of the format specifier string.
+			// [space] before ' %c' prevents inclusion of newline from file lines!
+			//          v
+			fscanf(fp, " %c", &squares[i][j]);
+		}
+	}
+
+	// display_grid(squares);
 	// display_all_squares(squares);
-    get_squares_num(squares);
-    printf("Number of squares: %ld\n", sum_of_sqares);
+	display_found_squares(squares);
+    printf("Number of squares: %ld\n", get_squares_num(squares));
 
 	printf("\n");
 	return 0;
@@ -51,7 +58,6 @@ char squares[][COLS] = {
 
 
 /* === FUNCTIONS DEFINITIONS === */
-
 void display_grid(char grid_array[][COLS]) {
 	printf("+ ");
 	for (int i = 0; i < COLS - 1; i++) {
@@ -95,7 +101,8 @@ void display_all_squares(char grid[][COLS]) {
 	}
 }
 
-void get_squares_num(char grid[][COLS]) {
+void display_found_squares(char grid[][COLS]) {
+	uint64_t curr_square_num = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
 			for (int dist = 1; dist < COLS - col; dist++) {
@@ -105,8 +112,8 @@ void get_squares_num(char grid[][COLS]) {
 					grid[row+dist][col]       == '#' && 
 					grid[row+dist][col+dist]  == '#'
 				) {
-					sum_of_sqares += 1;
-					printf("square %ld:\n", sum_of_sqares);
+					curr_square_num += 1;
+					printf("square %ld:\n", curr_square_num);
 					printf("%c %c (%d,%d) (%d,%d)\n",
 						grid[row][col],
 						grid[row][col+dist],
@@ -120,11 +127,28 @@ void get_squares_num(char grid[][COLS]) {
 						row+dist, col+dist
 					);
 					printf("---\n");
-
 				}
 			}
 		}
 	}
-	// return sum_of_sqares;
+}
+
+uint64_t get_squares_num(char grid[][COLS]) {
+	uint64_t sum_of_squares = 0;
+	for (int row = 0; row < ROWS - 1; row++) {
+		for (int col = 0; col < COLS - 1; col++) {
+			for (int dist = 1; dist < COLS - col; dist++) {
+				if (row+dist > ROWS - 1) break;
+				if (grid[row][col]            == '#' && 
+					grid[row][col+dist]       == '#' && 
+					grid[row+dist][col]       == '#' && 
+					grid[row+dist][col+dist]  == '#'
+				) {
+					sum_of_squares += 1;
+				}
+			}
+		}
+	}
+	return sum_of_squares;
 }
 
