@@ -1,0 +1,4 @@
+$> ./d01_p01_product_of_top3.py >> d01_p01_product_of_top3_RESULT.txt
+[i] list of top 3 elements:    [383, 924, 740]
+[i] product of top 3 elements: 261880080
+

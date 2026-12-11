@@ -1,0 +1,4 @@
+$> ./d01_p02_product_of_lowest3.py >> d01_p02_RESULT.txt
+[i] list of lowest 3 elements:    [319, 407, 619]
+[i] product of lowest 3 elements: 80366627
+
