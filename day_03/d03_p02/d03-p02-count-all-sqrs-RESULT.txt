@@ -1,0 +1,11 @@
+$> [gregor.redelonghi@PC-GREDELONGHI] ~/.../AOC_2026/day_03/d03_p02
+$> ./compile_and_run.sh src/d03-p02-count-all-sqrs.c
+
+[!] no 'build' durectory.
+mkdir: created directory './build'
+Number of squares squares: 264
+Number of rotated squares: 677
+-------------------------------------------------
+Number of all squares:     941
+
+
