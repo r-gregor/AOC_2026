@@ -10,12 +10,12 @@
 #include "input_day_03.h"
 
 /* === FUNCTIONS === */
-void display_grid(char grid[][COLS + 1]);
-void display_all_squares(char grid[][COLS + 1]);
-uint64_t get_squares_num(char grid[][COLS + 1]);
-void display_found_squares(char grid[][COLS + 1]);
-void display_single_grid_point(int row, int col, char grid[][COLS + 1]);
-void check_square(int _row1, int _col1, int dist1, char grid[][COLS + 1]);
+void display_grid(char grid[][MAXCOLS]);
+void display_all_squares(char grid[][MAXCOLS]);
+uint64_t get_squares_num(char grid[][MAXCOLS]);
+void display_found_squares(char grid[][MAXCOLS]);
+void display_single_grid_point(int row, int col, char grid[][MAXCOLS]);
+void check_square(int _row1, int _col1, int dist1, char grid[][MAXCOLS]);
 
 /* === MAIN === */
 int main(int argc, char **argv) {
@@ -37,7 +37,7 @@ int main(int argc, char **argv) {
 /* === FUNCTIONS DEFINITIONS === */
 
 /* display grid */
-void display_grid(char grid[][COLS + 1]) {
+void display_grid(char grid[][MAXCOLS]) {
 	for (int row = 0; row < ROWS; row++) {
 		for (int col = 0; col < COLS; col++) {
 			printf("%c", grid[row][col]);
@@ -48,7 +48,7 @@ void display_grid(char grid[][COLS + 1]) {
 }
 
 /* display all possible squares */
-void display_all_squares(char grid[][COLS + 1]) {
+void display_all_squares(char grid[][MAXCOLS]) {
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
 			printf("ROW/COL %d/%d:\n", row, col);
@@ -75,7 +75,7 @@ void display_all_squares(char grid[][COLS + 1]) {
 }
 
 /* display found squares */
-void display_found_squares(char grid[][COLS + 1]) {
+void display_found_squares(char grid[][MAXCOLS]) {
 	uint64_t curr_square_num = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
@@ -108,7 +108,7 @@ void display_found_squares(char grid[][COLS + 1]) {
 }
 
 /* get number of found squares */
-uint64_t get_squares_num(char grid[][COLS + 1]) {
+uint64_t get_squares_num(char grid[][MAXCOLS]) {
 	uint64_t sum_of_squares = 0;
 	for (int row = 0; row < ROWS - 1; row++) {
 		for (int col = 0; col < COLS - 1; col++) {
@@ -127,7 +127,7 @@ uint64_t get_squares_num(char grid[][COLS + 1]) {
 	return sum_of_squares;
 }
 
-void display_single_grid_point(int _row, int _col, char grid[][COLS + 1]) {
+void display_single_grid_point(int _row, int _col, char grid[][MAXCOLS]) {
 	char point = 'Q';
 	int row = _row;
 	for (int col = 0; col < COLS; col++) {
@@ -140,7 +140,7 @@ void display_single_grid_point(int _row, int _col, char grid[][COLS + 1]) {
 	printf("\n");
 }
 
-void check_square(int _row1, int _col1, int dist1, char grid[][COLS + 1]) {
+void check_square(int _row1, int _col1, int dist1, char grid[][MAXCOLS]) {
 	char point = 'Q';
 	for (int row = _row1; row < _row1 + dist1 + 1; row++) {
 		for (int col = 0; col < COLS; col++) {
@@ -161,7 +161,7 @@ void check_square(int _row1, int _col1, int dist1, char grid[][COLS + 1]) {
 	printf("\n");
 }
 
-void display_rows_sect(int top, int dist, char grid[][COLS + 1]) {
+void display_rows_sect(int top, int dist, char grid[][MAXCOLS]) {
 	for (int row = top; row < top + dist ; row++) {
 		for (int col = 0; col < COLS; col++) {
 			printf("%c", grid[row][col]);
