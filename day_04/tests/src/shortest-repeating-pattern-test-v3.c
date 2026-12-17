@@ -1,23 +1,23 @@
 /*
- * fname: shortest-repeating-pattern-test-v3.c
+ * fname: src/shortest-repeating-pattern-test-v3.c
  */
 #include <stdio.h>
 #include <string.h>
 
 /* === FUNCTION DECLARATIONS == */
-void shortest_repeating_patt_in_str(char *patt, char *str);
+void shortest_repeating_ptrn_in_str(char *ptrn, char *str);
 
 /* == MAIN == */
 int main(int argc, char **argv) {
-	char *string1 = "ab??a????b?";
-	char *string2 = "ab??b????b?";
-	char *string3 = "ab??b?????b?";
-	char *pattern = "ab";
+	char *str1 = "ab??a????b?";
+	char *str2 = "ab??b????b?";
+	char *str3 = "ab??b?????b?";
+	char *ptrn = "ab";
 
-	shortest_repeating_patt_in_str(pattern, string1);
-	shortest_repeating_patt_in_str(pattern, string2);
-	shortest_repeating_patt_in_str(pattern, string3);
-	shortest_repeating_patt_in_str("abo", string3);
+	shortest_repeating_ptrn_in_str(ptrn, str1);
+	shortest_repeating_ptrn_in_str(ptrn, str2);
+	shortest_repeating_ptrn_in_str(ptrn, str3);
+	shortest_repeating_ptrn_in_str("abo", str3);
 
 
 	printf("\n\n");
@@ -27,21 +27,21 @@ int main(int argc, char **argv) {
 
 /* === FUNCTION DEFINITIONS === */
 
-/* display string and repeating shortest pattern */
-void shortest_repeating_patt_in_str(char *patt, char *str) {
-	int p_len = strlen(patt);
+/* display string and shortest repeating pattern */
+void shortest_repeating_ptrn_in_str(char *ptrn, char *str) {
+	int p_len = strlen(ptrn);
 	int s_len = strlen(str);
 	int fmtd  = s_len + 1;
 	int count = 0;
 
-	printf("%-*s --> srp: '%s'\n",fmtd, str, patt);
+	printf("%-*s --> srp: '%s'\n",fmtd, str, ptrn);
 	int p = 0;
 	for (int s = 0; s < s_len; s++) {
 		if (p == p_len) {
 			p = 0;
 		}
-		if (patt[p] == str[s] || str[s] == '?') {
-			printf("%c", patt[p]);
+		if (ptrn[p] == str[s] || str[s] == '?') {
+			printf("%c", ptrn[p]);
 			p++;
 			count++;
 		} else {
