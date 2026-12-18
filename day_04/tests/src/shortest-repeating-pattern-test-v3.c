@@ -18,6 +18,7 @@ int main(int argc, char **argv) {
 	shortest_repeating_ptrn_in_str(ptrn, str2);
 	shortest_repeating_ptrn_in_str(ptrn, str3);
 	shortest_repeating_ptrn_in_str("abo", str3);
+	shortest_repeating_ptrn_in_str("ab?", str3);
 
 
 	printf("\n\n");
